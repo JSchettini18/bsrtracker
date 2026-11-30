@@ -6,6 +6,7 @@ import Dashboard from './pages/Dashboard';
 import ProductDetail from './pages/ProductDetail';
 import Alerts from './pages/Alerts';
 import Compare from './pages/Compare';
+import OAuthConsent from './pages/OAuthConsent';
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -21,14 +22,22 @@ export default function App() {
     <QueryClientProvider client={queryClient}>
       <AuthGate>
         <Router>
-          <Layout>
-            <Routes>
-              <Route path="/" element={<Dashboard />} />
-              <Route path="/products/:asin" element={<ProductDetail />} />
-              <Route path="/alerts" element={<Alerts />} />
-              <Route path="/compare" element={<Compare />} />
-            </Routes>
-          </Layout>
+          <Routes>
+            <Route path="/oauth/consent" element={<OAuthConsent />} />
+            <Route
+              path="/*"
+              element={
+                <Layout>
+                  <Routes>
+                    <Route path="/" element={<Dashboard />} />
+                    <Route path="/products/:asin" element={<ProductDetail />} />
+                    <Route path="/alerts" element={<Alerts />} />
+                    <Route path="/compare" element={<Compare />} />
+                  </Routes>
+                </Layout>
+              }
+            />
+          </Routes>
         </Router>
       </AuthGate>
     </QueryClientProvider>
