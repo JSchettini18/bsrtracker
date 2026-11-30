@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { generateKeyPair, exportJWK, createLocalJWKSet, SignJWT } from 'jose';
-import { criarVerificador, naoAutorizado, METADATA_URL } from '../api/lib/oauth.js';
+import { criarVerificador, naoAutorizado, METADATA_URL } from '../lib/oauth.js';
 
 const ISSUER = 'https://proj.supabase.co/auth/v1';
 const { publicKey, privateKey } = await generateKeyPair('ES256');

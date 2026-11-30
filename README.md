@@ -359,7 +359,7 @@ Endpoint de diagnostico: chama `/sellers/v1/marketplaceParticipations` para test
 
 - Arquivos em `api/` sao JavaScript puro (`.js`) — nao requer compilacao TypeScript
 - Usam ESM (`import/export`) pois `package.json` tem `"type": "module"`
-- Helpers compartilhados ficam em `api/lib/` (nao sao expostos como endpoints)
+- Helpers compartilhados ficam em `lib/` na raiz (todo arquivo em `api/` vira Vercel Function; nunca colocar helpers em `api/`)
 
 ## Como rodar localmente
 

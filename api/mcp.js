@@ -1,7 +1,7 @@
 import { StreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/streamableHttp.js';
-import { verificarToken, naoAutorizado } from './lib/oauth.js';
-import { clienteDoUsuario } from './lib/dados.js';
-import { criarServidor } from './lib/ferramentas.js';
+import { verificarToken, naoAutorizado } from '../lib/oauth.js';
+import { clienteDoUsuario } from '../lib/dados.js';
+import { criarServidor } from '../lib/ferramentas.js';
 
 export const config = { maxDuration: 60 };
 
@@ -20,8 +20,8 @@ export default async function handler(req, res) {
   const server = criarServidor(clienteDoUsuario(auth.token));
   const transport = new StreamableHTTPServerTransport({ sessionIdGenerator: undefined, enableJsonResponse: true });
   res.on('close', () => {
-    transport.close();
-    server.close();
+    transport.close().catch(() => {});
+    server.close().catch(() => {});
   });
 
   try {

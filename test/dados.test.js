@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
   buscarTodas, normalizarAsin, listarProdutos, detalheProduto, historico, alertas,
-} from '../api/lib/dados.js';
+} from '../lib/dados.js';
 import { sbFalso } from './sbFalso.js';
 
 const HORA = 3600e3;

@@ -1,5 +1,5 @@
-import { getAccessToken, getBSR } from './lib/spapi.js';
-import { requireCronSecret } from './lib/auth.js';
+import { getAccessToken, getBSR } from '../lib/spapi.js';
+import { requireCronSecret } from '../lib/auth.js';
 
 // Usage:
 //   GET /api/test-spapi              -> connectivity test (marketplaceParticipations)

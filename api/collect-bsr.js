@@ -1,7 +1,7 @@
 import { createClient } from '@supabase/supabase-js';
 import { waitUntil } from '@vercel/functions';
-import { getBSR } from './lib/spapi.js';
-import { requireCronSecret } from './lib/auth.js';
+import { getBSR } from '../lib/spapi.js';
+import { requireCronSecret } from '../lib/auth.js';
 
 // Own-products collection only. Competitors are collected by /api/collect-competitors.
 export const config = { maxDuration: 300 };

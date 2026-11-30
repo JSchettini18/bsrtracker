@@ -1,1 +1,1 @@
-export { categoryMap, getCategoryName } from '../../api/lib/categoryMap.js';
+export { categoryMap, getCategoryName } from '../../lib/categoryMap.js';

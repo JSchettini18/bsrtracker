@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
   variacaoPct, resumoLeituras, estatisticasPreco, medias7d, faixasPreco, desatualizado, horaBR,
-} from '../api/lib/metricas.js';
+} from '../lib/metricas.js';
 
 const AGORA = Date.parse('2026-11-30T12:00:00Z');
 const l = (horasAtras, main, sub, price = null) => ({
@@ -64,4 +64,9 @@ test('desatualizado', () => {
 
 test('horaBR', () => {
   assert.equal(horaBR('2026-11-30T12:00:00Z'), '2026-11-30T09:00:00-03:00');
+});
+
+test('faixasPreco: leitura na borda máxima entra em uma faixa', () => {
+  const r = faixasPreco([l(1, 1, 1, 31), l(2, 1, 1, 33), l(3, 1, 1, 36), l(4, 1, 1, 38), l(5, 1, 1, 40)]);
+  assert.equal(r.reduce((a, f) => a + f.leituras, 0), 5);
 });

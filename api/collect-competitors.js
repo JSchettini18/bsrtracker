@@ -1,7 +1,7 @@
 import { createClient } from '@supabase/supabase-js';
 import { waitUntil } from '@vercel/functions';
-import { getBSR } from './lib/spapi.js';
-import { requireCronSecret } from './lib/auth.js';
+import { getBSR } from '../lib/spapi.js';
+import { requireCronSecret } from '../lib/auth.js';
 
 // Competitor collection runs in its own function so it never competes with the
 // own-products collection for Vercel's execution time budget.

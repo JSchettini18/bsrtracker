@@ -1,4 +1,4 @@
-import { RECURSO_URL, issuerSupabase } from './lib/oauth.js';
+import { RECURSO_URL, issuerSupabase } from '../lib/oauth.js';
 
 // Metadata OAuth pública (RFC 9728): sem requireCronSecret.
 export default async function handler(req, res) {

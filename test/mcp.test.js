@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js';
-import { criarServidor } from '../api/lib/ferramentas.js';
+import { criarServidor } from '../lib/ferramentas.js';
 import { sbFalso } from './sbFalso.js';
 
 async function conectar(sb) {
